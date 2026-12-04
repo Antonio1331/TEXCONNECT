@@ -1,0 +1,38 @@
+<!-- templates/workforce.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Smart Workforce — Пул проверенных специалистов</h1>
+    <p class="page-sub">Паспорт навыков: самооценка + практический видео-тест + рейтинг по итогам смен. Для работников доступ бесплатный.</p>
+  </div>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Специалист</th>
+        <th>Специализация / Оборудование</th>
+        <th>Район</th>
+        <th class="num">Опыт (лет)</th>
+        <th class="num">Уровень проверки</th>
+        <th class="num">Match Score</th>
+        <th>Действие</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for w in workers %}
+      <tr>
+        <td><strong>{{ w.name }}</strong></td>
+        <td>{{ w.skill }}</td>
+        <td>{{ w.district }}</td>
+        <td class="num">{{ w.exp }}</td>
+        <td class="num"><span class="badge badge-ok">LVL {{ w.level }}/3</span></td>
+        <td class="num">{{ w.score }}%</td>
+        <td><button class="btn" onclick="this.textContent='Забронировано'; this.classList.add('badge-ok');">Вызвать на смену</button></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

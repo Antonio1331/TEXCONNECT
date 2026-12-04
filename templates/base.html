@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEXCONNECT — Production Feasibility & Workforce</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Левый фиксированный сайдбар -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="{% url 'index' %}" class="brand">
+          <span class="brand-dot"></span>
+          <span>TEXCONNECT</span>
+        </a>
+        <span class="badge badge-ok mono" style="font-size:10px;">LIVE v2.0</span>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+        <nav class="side-nav">
+          <a href="{% url 'index' %}" class="side-link {% if page == 'index' %}active{% endif %}">
+            <span class="nav-idx">01</span>
+            <span data-i18n="nav_home">Обзор системы</span>
+          </a>
+          <a href="{% url 'factories' %}" class="side-link {% if page == 'factories' %}active{% endif %}">
+            <span class="nav-idx">02</span>
+            <span data-i18n="nav_factories">Кабинет фабрики</span>
+          </a>
+          <a href="{% url 'buyers' %}" class="side-link {% if page == 'buyers' %}active{% endif %}">
+            <span class="nav-idx">03</span>
+            <span data-i18n="nav_buyers">Портал заказчика</span>
+          </a>
+          <a href="{% url 'workforce' %}" class="side-link {% if page == 'workforce' %}active{% endif %}">
+            <span class="nav-idx">04</span>
+            <span data-i18n="nav_workforce">Пул специалистов</span>
+          </a>
+          <a href="{% url 'directory' %}" class="side-link {% if page == 'directory' %}active{% endif %}">
+            <span class="nav-idx">05</span>
+            <span data-i18n="nav_directory">Реестр фабрик</span>
+          </a>
+          <a href="{% url 'analytics' %}" class="side-link {% if page == 'analytics' %}active{% endif %}">
+            <span class="nav-idx">06</span>
+            <span data-i18n="nav_analytics">Аналитика региона</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-section" style="margin-top: auto;">
+        <div class="tg-status-card" onclick="openDrawer('tg-drawer')">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="mono" style="font-size:11px; font-weight:700;">TELEGRAM BOT SYNC</span>
+            <span class="pulse-dot"></span>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">Нажмите, чтобы открыть симулятор бота цеха</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Правая рабочая область -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="mono" style="font-size:12px; color:var(--text-muted);">NAMANGAN CLUSTER / {{ page|upper }}</span>
+        </div>
+
+        <div class="topbar-right">
+          <a href="{% url 'factories' %}?demo=1" class="btn btn-primary mono" data-i18n="demo_btn">
+            Запустить кейс: 20 000 шт.
+          </a>
+
+          <div class="seg-group">
+            <button class="seg-btn" data-set-lang="uz">UZ</button>
+            <button class="seg-btn active" data-set-lang="ru">RU</button>
+            <button class="seg-btn" data-set-lang="en">EN</button>
+          </div>
+
+          <div class="seg-group">
+            <button class="seg-btn active" data-set-theme="light">LIGHT</button>
+            <button class="seg-btn" data-set-theme="dark">DARK</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-area">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Боковая выезжающая панель (Slide-over Drawer) для Telegram-бота и Паспорта швеи -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="tg-drawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <div class="mono" style="font-size:11px; color:var(--primary); font-weight:700;">@texconnect_namangan_bot</div>
+        <h3 style="font-size:16px; margin-top:2px;">Telegram-канал подтверждения мощностей</h3>
+      </div>
+      <button class="btn" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="tg-msg">
+        <div class="mono" style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">TEXCONNECT BOT · 09:00</div>
+        <p><strong>Assalomu alaykum, Namangan Tekstil Plus!</strong></p>
+        <p style="margin-top:6px;">Подтвердите актуальность данных на текущую неделю:<br>
+        • Свободных линий: <strong>2 из 4</strong><br>
+        • В штате: <strong>20 швей, 4 закройщика, 3 упаковки</strong></p>
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button class="btn btn-primary" style="width:100%;" onclick="confirmTgSync()">✓ Всё верно (1 клик)</button>
+        </div>
+      </div>
+      <div id="tg-sync-result" style="margin-top:12px; font-size:13px; color:var(--ok-text);"></div>
+    </div>
+  </aside>
+
+  <!-- Контейнер для всплывающих уведомлений (Toast) -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="{% static 'js/i18n.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

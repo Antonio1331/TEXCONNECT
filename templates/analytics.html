@@ -1,0 +1,63 @@
+<!-- templates/analytics.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Аналитика пилота и карта дефицита кадров</h1>
+    <p class="page-sub">Агрегированные показатели без персональных данных для отраслевой ассоциации и учебных центров.</p>
+  </div>
+</div>
+<div class="grid-3" style="margin-bottom: 20px;">
+  <div class="panel">
+    <div class="panel-title">Время расчёта заявки</div>
+    <div class="kpi-val">10 мин</div>
+    <div style="color:var(--text-muted); font-size:12px;">Было: 2–3 дня ручных звонков и таблиц</div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">Актуальность мощностей</div>
+    <div class="kpi-val">87.5%</div>
+    <div style="color:var(--text-muted); font-size:12px;">Фабрики подтвердили линии за последние 7 дней</div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">Закрытие дефицита смены</div>
+    <div class="kpi-val">&lt; 24 ч</div>
+    <div style="color:var(--text-muted); font-size:12px;">Выход проверенной швеи из пула на горящий заказ</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header"><span class="panel-title">Дефицит специальностей по районам (Наманган)</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Специальность</th>
+          <th>Ключевые районы спроса</th>
+          <th class="num">Открытых позиций</th>
+          <th>Рекомендация для колледжей</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Швея-оверлочница (4-нитка)</strong></td>
+          <td>Давлатабад, Косонсой</td>
+          <td class="num"><span class="badge badge-err">42</span></td>
+          <td>Краткосрочный курс 2 недели на трикотаж</td>
+        </tr>
+        <tr>
+          <td><strong>Оператор распошивальной машины</strong></td>
+          <td>Наманган, Чартак</td>
+          <td class="num"><span class="badge badge-warn">19</span></td>
+          <td>Дообучение действующих швей</td>
+        </tr>
+        <tr>
+          <td><strong>Утюжильщик / ОТК упаковки</strong></td>
+          <td>Уйчи, Туракурган</td>
+          <td class="num"><span class="badge badge-warn">14</span></td>
+          <td>Стажировка на производстве 5 дней</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

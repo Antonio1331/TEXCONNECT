@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Подбор фабрики под заказ</h1>
+    <p class="page-sub">Система автоматически проверяет реальные свободные линии и наличие швей по каждой фабрике Намангана.</p>
+  </div>
+</div>
+
+<div class="panel" style="margin-bottom: 20px;">
+  <form id="calc-form" onsubmit="event.preventDefault(); runCalculation();">
+    <div class="form-grid">
+      <div class="field">
+        <label>Тип изделия</label>
+        <select id="inp-garment" onchange="runCalculation()">
+          {% for key, g in garments.items %}
+          <option value="{{ key }}">{{ g.name_ru }} / {{ g.name_uz }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Объём партии (шт.)</label>
+        <input type="number" id="inp-qty" value="20000" step="500" onchange="runCalculation()">
+      </div>
+      <div class="field">
+        <label>Желаемый срок (дней)</label>
+        <input type="number" id="inp-days" value="21" min="3" onchange="runCalculation()">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Подобрать фабрики с расчётом</button>
+  </form>
+</div>
+
+<div id="buyers-ranking" style="display:flex; flex-direction:column; gap:12px; margin-bottom: 24px;"></div>
+
+<div class="panel">
+  <div class="panel-header">
+    <span class="panel-title">Модуль 4 / Контроль активного заказа (Пример трекинга)</span>
+    <span class="badge badge-ok">В РАБОТЕ · NAMANGAN TEKSTIL PLUS</span>
+  </div>
+  <div class="grid-3">
+    <div class="panel" style="background: var(--bg-subtle);">
+      <div class="mono" style="font-size:11px; color:var(--text-muted);">ЭТАП 01 · РАСКРОЙ</div>
+      <div class="kpi-val">100%</div>
+      <span class="badge badge-ok">СДАНО · ФОТООТЧЁТ ПРОВЕРЕН</span>
+    </div>
+    <div class="panel" style="background: var(--bg-subtle);">
+      <div class="mono" style="font-size:11px; color:var(--text-muted);">ЭТАП 02 · ПОШИВ (22 ШВЕИ)</div>
+      <div class="kpi-val">68%</div>
+      <span class="badge badge-warn">13 600 / 20 000 ШТ.</span>
+    </div>
+    <div class="panel" style="background: var(--bg-subtle);">
+      <div class="mono" style="font-size:11px; color:var(--text-muted);">ЭТАП 03 · ОТК И УПАКОВКА</div>
+      <div class="kpi-val">15%</div>
+      <span class="badge">ПО ГРАФИКУ</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
